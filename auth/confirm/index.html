@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Finish signing in to RaVqnat</title>
+<style>
+body { margin: 4rem auto; padding: 0 1.25rem; max-width: 35rem; font: 1rem/1.6 system-ui, sans-serif; color: #202124; }
+a { display: inline-block; padding: .6rem 1rem; border-radius: .5rem; background: #202124; color: white; }
+</style>
+</head>
+<body>
+<main>
+<h1>Finish signing in to RaVqnat</h1>
+<p id="status">Open RaVqnat on the iPhone where you created your account.</p>
+<a id="open-app" hidden>Open RaVqnat</a>
+</main>
+<script>
+const incoming = new URL(location.href);
+const code = incoming.searchParams.get('code');
+const app = document.getElementById('open-app');
+
+if (code) {
+    const callback = new URL('ravqnat://auth/confirm');
+    callback.searchParams.set('code', code);
+    history.replaceState(null, '', incoming.pathname);
+    app.href = callback.href;
+    app.hidden = false;
+    location.replace(callback.href);
+} else {
+    document.getElementById('status').textContent =
+        'This email link is invalid or expired. Return to RaVqnat to request a new verification email.';
+}
+</script>
+</body>
+</html>
