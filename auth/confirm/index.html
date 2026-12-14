@@ -7,6 +7,7 @@
 <title>Finish signing in to RaVqnat</title>
 <style>
 body { margin: 4rem auto; padding: 0 1.25rem; max-width: 35rem; font: 1rem/1.6 system-ui, sans-serif; color: #202124; }
+[hidden] { display: none; }
 a { display: inline-block; padding: .6rem 1rem; border-radius: .5rem; background: #202124; color: white; }
 </style>
 </head>
@@ -30,7 +31,7 @@ if (code) {
     location.replace(callback.href);
 } else {
     document.getElementById('status').textContent =
-        'This email link is invalid or expired. Return to RaVqnat to request a new verification email.';
+        'This email link is invalid or expired. Start signup again in RaVqnat to get a fresh verification email.';
 }
 </script>
 </body>
